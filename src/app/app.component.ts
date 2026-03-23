@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterModule } from '@angular/router';  
+import { NavbarComponent } from './navbar/navbar.component'; 
+import { TaskListComponent } from './tasklist/tasklist.component';  
+import { TaskAddComponent } from './taskadd/taskadd.component'; 
+import { TaskDetailComponent } from './taskdetails/taskdetails.component';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  standalone: true,
   templateUrl: './app.component.html',
-  styleUrl: './app.component.css'
+  styleUrls: ['./app.component.css'],
+  imports: [RouterModule, NavbarComponent, TaskListComponent, TaskAddComponent,TaskDetailComponent]  
 })
 export class AppComponent {
   title = 'TaskFlow';
