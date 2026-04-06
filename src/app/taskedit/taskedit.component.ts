@@ -2,12 +2,15 @@ import { Component, OnInit } from '@angular/core';
 import { TaskService } from '../services/task.service';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Task } from '../models/task.models';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-task-edit',
   standalone: true,
-  templateUrl: './task-edit.component.html',
-  styleUrls: ['./task-edit.component.css']
+  templateUrl: './taskedit.component.html',
+  styleUrls: ['./taskedit.component.css'],
+  imports: [FormsModule, CommonModule]
 })
 export class TaskEditComponent implements OnInit {
   task: Task | undefined;
@@ -26,7 +29,7 @@ export class TaskEditComponent implements OnInit {
   onSubmit() {
     if (this.task) {
       this.taskService.updateTask(this.task.id, this.task);
-      this.router.navigate(['/task', this.task.id]);
+      this.router.navigate(['/tasks', this.task.id]);
     }
   }
 }

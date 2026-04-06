@@ -2,11 +2,13 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Task } from '../models/task.models';
 import { TaskService } from '../services/task.service';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-task-detail',
   standalone: true,
-  templateUrl: './task-detail.component.html',
-  styleUrls: ['./task-detail.component.css']
+  templateUrl: './task-details.component.html',
+  styleUrls: ['./taskdetails.component.css'],
+  imports: [CommonModule]
 })
 export class TaskDetailComponent implements OnInit {
   task: Task | undefined;
@@ -23,6 +25,6 @@ export class TaskDetailComponent implements OnInit {
   }
 
   onEditTask(id: number) {
-    this.router.navigate(['/edit', id]);
+    this.router.navigate(['/tasks/edit', id]);
   }
 }

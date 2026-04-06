@@ -5,8 +5,8 @@
       <span class="text-muted">{{ task.priority }} - {{ task.status }}</span>
     </div>
     <div>
-      <button class="btn btn-info btn-sm" (click)="onViewTaskDetails(task.id)">Details</button>
-      <button class="btn btn-danger btn-sm" (click)="onDeleteTask(task.id)">Delete</button>
+      <button class="btn btn-info btn-sm" (click)="viewTaskDetails(task.id)">Details</button>
+      <button class="btn btn-danger btn-sm" (click)="deleteTask(task.id)">Delete</button>
     </div>
   </div>
 </div>
